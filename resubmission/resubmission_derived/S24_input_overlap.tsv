@@ -1,0 +1,18 @@
+source	criterion	tss_group	trait_combinations	genes	trait_pairs	shared_pairs	distinct_pairs	pair_fraction	floor_pairs
+S11	all	all	39	283	3224	544	2680	0.168734	108
+S11	actual_map_Jaccard >=0.90	all	20	277	1180	379	801	0.321186	40
+S11	actual_map_Jaccard <0.90	all	26	283	2044	165	1879	0.080724	68
+S11	actual_map_Jaccard >=0.90	chr6	8	101	317	0	317	0.0	0
+S11	actual_map_Jaccard <0.90	chr6	20	107	903	11	892	0.012182	28
+S11	actual_map_Jaccard >=0.90	other_assigned	13	170	844	370	474	0.438389	40
+S11	actual_map_Jaccard <0.90	other_assigned	12	170	1095	144	951	0.131507	40
+S11	actual_map_Jaccard >=0.90	unassigned	7	6	19	9	10	0.473684	0
+S11	actual_map_Jaccard <0.90	unassigned	18	6	46	10	36	0.217391	0
+S11	identical_actual_sets	all	2	97	97	49	48	0.505155	0
+S11	identical_actual_sets	chr2 / GGT-ALP	1	46	46	46	0	1.0	0
+S11	identical_actual_sets	chr19 / ALT-ALP	1	51	51	3	48	0.058824	0
+S11	identical_verified_sets	all	2	51	51	45	6	0.882353	0
+S11	identical_verified_sets	chr2 / GGT-ALP	1	42	42	42	0	1.0	0
+S11	identical_verified_sets	chr19 / ALT-ALP	1	9	9	3	6	0.333333	0
+S15	median_input_Jaccard >=0.90	all	14	283	1124	370	754	0.329181	47
+S15	median_input_Jaccard <0.90	all	25	283	2100	174	1926	0.082857	61

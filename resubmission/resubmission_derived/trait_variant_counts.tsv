@@ -1,0 +1,6 @@
+subset	events	tied_events	unverified_records	verified_combinations	verified_variants	min_genes	median_genes	max_genes
+all	1465	27	7	278	249	1	7.0	54
+nonfloor	1438	0	0	109	83	1	4	54
+floor	27	27	7	169	169	7	7	20
+floor_ALP	7	7	7	164	164	7	7.0	7
+floor_ALT	20	20	0	5	5	20	20	20

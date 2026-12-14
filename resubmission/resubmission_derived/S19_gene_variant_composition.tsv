@@ -1,0 +1,284 @@
+gene_symbol	B	pairs	shared_pairs	sharing	distinct_verified_B4
+ABCG2	4	6	1	some	3
+ABHD1	4	6	1	some	3
+ABT1	5	10	0	none	
+ACOT13	5	10	0	none	
+AFF1	4	6	1	some	3
+AGBL5	4	6	1	some	3
+ARHGAP8	5	10	5	some	
+ARMC6	7	21	3	some	
+ASB2	5	10	6	some	
+ATP13A1	7	21	3	some	
+ATRAID	4	6	1	some	3
+BABAM2	4	6	1	some	3
+BIK	5	10	5	some	
+BPNT1	4	6	3	some	2
+BTN1A1	5	10	1	some	
+BTN2A1	5	10	1	some	
+BTN2A2	5	10	1	some	
+BTN2A3P	5	10	1	some	
+BTN3A1	5	10	1	some	
+BTN3A2	5	10	1	some	
+BTN3A3	5	10	1	some	
+C1orf115	4	6	3	some	2
+C2orf16	4	6	1	some	3
+C4orf36	4	6	1	some	3
+C6orf62	5	10	0	none	
+CAD	4	6	1	some	3
+CARMIL1	5	10	0	none	
+CCDC121	4	6	1	some	3
+CCDC197	5	10	6	some	
+CENPA	4	6	1	some	3
+CERS1	7	21	3	some	
+CGREF1	4	6	1	some	3
+CIB4	4	6	1	some	3
+CILP2	7	21	3	some	
+CLMN	4	6	6	all	1
+COMP	7	21	3	some	
+COPE	7	21	3	some	
+CRLF1	7	21	3	some	
+CRTC1	7	21	3	some	
+DDX24	5	10	6	some	
+DDX49	7	21	3	some	
+DICER1	4	6	6	all	1
+DICER1-AS1	4	6	6	all	1
+DMP1	4	6	1	some	3
+DNAJC5G	4	6	1	some	3
+DPYSL5	4	6	1	some	3
+DSPP	4	6	1	some	3
+DUSP10	4	6	3	some	2
+EFCAB6	5	10	5	some	
+EIF2B4	4	6	1	some	3
+ELL	7	21	3	some	
+EMILIN1	4	6	1	some	3
+EPRS1	4	6	3	some	2
+FAM166C	4	6	1	some	3
+FAM181A	5	10	6	some	
+FAM181A-AS1	5	10	6	some	
+FKBP8	7	21	3	some	
+FNDC4	4	6	1	some	3
+FOSL2	4	6	1	some	3
+FOSL2-AS1	4	6	1	some	3
+GATAD2A	7	21	3	some	
+GDF1	7	21	3	some	
+GDF15	7	21	3	some	
+GMIP	7	21	3	some	
+GMNN	5	10	0	none	
+GPN1	4	6	1	some	3
+GPX5	6	15	0	none	
+GPX6	6	15	0	none	
+GSC	5	10	6	some	
+GTF3C2	4	6	1	some	3
+GUSBP2	5	10	0	none	
+H1-1	4	6	0	none	4
+H1-2	4	6	0	none	4
+H1-3	5	10	0	none	
+H1-4	5	10	0	none	
+H1-5	6	15	0	none	
+H1-6	4	6	0	none	4
+H2AC1	5	10	0	none	
+H2AC11	5	10	1	some	
+H2AC12	5	10	1	some	
+H2AC13	6	15	0	none	
+H2AC14	6	15	0	none	
+H2AC15	6	15	0	none	
+H2AC16	6	15	0	none	
+H2AC17	6	15	0	none	
+H2AC4	4	6	0	none	4
+H2AC6	4	6	0	none	4
+H2AC7	5	10	0	none	
+H2AC8	5	10	0	none	
+H2BC1	5	10	0	none	
+H2BC10	5	10	0	none	
+H2BC11	5	10	1	some	
+H2BC12	5	10	1	some	
+H2BC13	6	15	0	none	
+H2BC14	6	15	0	none	
+H2BC15	6	15	0	none	
+H2BC17	6	15	0	none	
+H2BC3	4	6	0	none	4
+H2BC4	4	6	0	none	4
+H2BC5	5	10	0	none	
+H2BC6	5	10	0	none	
+H2BC7	5	10	0	none	
+H2BC8	5	10	0	none	
+H2BC9	5	10	0	none	
+H3C1	4	6	0	none	4
+H3C10	6	15	0	none	
+H3C11	6	15	0	none	
+H3C12	6	15	0	none	
+H3C2	4	6	0	none	4
+H3C3	4	6	0	none	4
+H3C4	5	10	0	none	
+H3C6	5	10	0	none	
+H3C7	5	10	0	none	
+H3C8	5	10	0	none	
+H4C1	4	6	0	none	4
+H4C11	6	15	0	none	
+H4C12	6	15	0	none	
+H4C13	6	15	0	none	
+H4C2	4	6	0	none	4
+H4C3	4	6	0	none	4
+H4C4	5	10	0	none	
+H4C5	5	10	0	none	
+H4C6	5	10	0	none	
+H4C7	5	10	0	none	
+H4C8	5	10	0	none	
+H4C9	5	10	1	some	
+HAPLN4	7	21	3	some	
+HFE	4	6	0	none	4
+HLX	4	6	3	some	2
+HMGN4	5	10	0	none	
+HOMER3	7	21	3	some	
+HSD17B11	4	6	1	some	3
+IARS2	4	6	3	some	2
+IBSP	4	6	1	some	3
+IFI27	5	10	6	some	
+IFI27L1	5	10	6	some	
+IFI27L2	5	10	6	some	
+IFI30	4	6	6	all	1
+IFT172	4	6	1	some	3
+IQCN	7	21	15	some	
+ISYNA1	7	21	3	some	
+JUND	7	21	7	some	
+KCNK3	4	6	1	some	3
+KHK	4	6	1	some	3
+KIAA0319	5	10	0	none	
+KLHL26	7	21	3	some	
+KLHL8	4	6	1	some	3
+KRTCAP3	4	6	1	some	3
+KXD1	7	21	3	some	
+LPAR2	7	21	3	some	
+LRRC25	7	21	3	some	
+LSM4	7	21	3	some	
+MAPK10	4	6	1	some	3
+MAPRE3	4	6	1	some	3
+MARK1	4	6	3	some	2
+MAST3	5	10	2	some	
+MAU2	7	21	3	some	
+MCAT	5	10	5	some	
+MEPE	4	6	1	some	3
+MPPED1	5	10	5	some	
+MPV17	4	6	1	some	3
+MPV17L2	4	6	3	some	2
+MRPL33	4	6	1	some	3
+MTARC1	4	6	3	some	2
+MTARC2	4	6	3	some	2
+NCAN	7	21	3	some	
+NDUFA13	7	21	3	some	
+NKAPL	6	15	0	none	
+NR2C2AP	7	21	3	some	
+NRBP1	4	6	1	some	3
+NUDT9	4	6	1	some	3
+OR12D2	6	15	0	none	
+OR14J1	6	15	0	none	
+OR2B2	6	15	0	none	
+OR2B3	6	15	0	none	
+OR2B6	6	15	0	none	
+OR2J2	6	15	0	none	
+OR2J3	6	15	0	none	
+OR2W1	6	15	0	none	
+OR5V1	6	15	0	none	
+OTOF	4	6	1	some	3
+OTUB2	5	10	6	some	
+PACSIN2	5	10	5	some	
+PARVB	5	10	5	some	
+PARVG	5	10	5	some	
+PBX4	7	21	3	some	
+PDE4C	6	15	10	some	
+PGBD1	6	15	0	none	
+PGPEP1	7	21	3	some	
+PHF21B	5	10	5	some	
+PIK3R2	4	6	0	none	4
+PKD2	4	6	1	some	3
+PLB1	4	6	1	some	3
+PNPLA5	5	10	5	some	
+POM121L2	5	10	0	none	
+PPM1G	4	6	1	some	3
+PPP4R4	5	10	6	some	
+PREB	4	6	1	some	3
+PRIMA1	5	10	6	some	
+PRR30	4	6	1	some	3
+PRR5	5	10	5	some	
+PRR5-ARHGAP8	5	10	5	some	
+PRSS16	5	10	0	none	
+PTPN13	4	6	1	some	3
+RAB3A	4	6	3	some	2
+RAB3GAP2	4	6	3	some	2
+RBKS	4	6	1	some	3
+REX1BD	7	21	3	some	
+RFXANK	7	21	3	some	
+RIPOR2	5	10	0	none	
+RTL6	5	10	5	some	
+SAMM50	5	10	5	some	
+SCGN	5	10	0	none	
+SCUBE1	5	10	5	some	
+SERPINA10	5	10	6	some	
+SERPINA11	5	10	6	some	
+SERPINA12	5	10	6	some	
+SERPINA13P	5	10	6	some	
+SERPINA2	5	10	6	some	
+SERPINA3	5	10	6	some	
+SERPINA4	5	10	6	some	
+SERPINA5	5	10	6	some	
+SERPINA6	5	10	6	some	
+SERPINA9	5	10	6	some	
+SHISAL1	5	10	5	some	
+SLC10A6	4	6	1	some	3
+SLC17A1	5	10	0	none	
+SLC17A2	5	10	0	none	
+SLC17A3	5	10	0	none	
+SLC17A4	5	10	0	none	
+SLC25A42	7	21	3	some	
+SLC30A3	4	6	1	some	3
+SLC35F6	4	6	1	some	3
+SLC4A1AP	4	6	1	some	3
+SLC5A6	4	6	1	some	3
+SNX17	4	6	1	some	3
+SPARCL1	4	6	1	some	3
+SPP1	4	6	1	some	3
+SSBP4	7	21	3	some	
+SUGP2	7	21	3	some	
+SULT4A1	5	10	5	some	
+SUPT7L	4	6	1	some	3
+TCF23	4	6	1	some	3
+TDP2	5	10	0	none	
+TMEM161A	7	21	3	some	
+TMEM214	4	6	1	some	3
+TMEM59L	7	21	3	some	
+TRIM27	6	15	0	none	
+TRIM38	4	6	0	none	4
+TRIM54	4	6	1	some	3
+TSPO	5	10	5	some	
+TSSK6	7	21	3	some	
+TTLL1	5	10	5	some	
+TTLL12	5	10	5	some	
+UBA52	7	21	3	some	
+UCN	4	6	1	some	3
+UPF1	7	21	3	some	
+YJEFN3	7	21	3	some	
+ZBED9	6	15	0	none	
+ZKSCAN3	6	15	0	none	
+ZKSCAN4	6	15	0	none	
+ZKSCAN8	6	15	0	none	
+ZNF101	7	21	3	some	
+ZNF14	7	21	3	some	
+ZNF165	6	15	0	none	
+ZNF184	6	15	0	none	
+ZNF253	7	21	3	some	
+ZNF311	6	15	0	none	
+ZNF322	5	10	0	none	
+ZNF391	5	10	0	none	
+ZNF486	7	21	3	some	
+ZNF506	7	21	3	some	
+ZNF512	4	6	1	some	3
+ZNF513	4	6	1	some	3
+ZNF682	7	21	3	some	
+ZNF90	7	21	3	some	
+ZNF93	7	21	3	some	
+ZSCAN12	6	15	0	none	
+ZSCAN16	6	15	0	none	
+ZSCAN23	6	15	0	none	
+ZSCAN26	6	15	0	none	
+ZSCAN31	6	15	0	none	
+ZSCAN9	6	15	0	none	

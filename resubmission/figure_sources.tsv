@@ -1,0 +1,14 @@
+panel	journal_source	derived_source	v1.0.2_source	description
+1a	Methods	figures.py	concept only	Illustrative variant identities and gene exclusion
+1b	S5,S10,S17,S18	FigS1_and_Table1.tsv; S19_gene_variant_composition.tsv; S21_cross_gene_sharing.tsv	Fig1_analysis_populations.tsv	Schematic input glyphs and rank examples; observed sizes for three analysis sets
+2a	S10,S16,S19	S19_gene_variant_composition.tsv	new	Verified minima per gene for exactly four traits
+2b	S10,S16,S18,S20	S20_exact_trait_set.tsv	new	Complete four-trait subset
+2c	S11,S13,S19	S19_gene_variant_composition.tsv; Fig2_counts.tsv	new	Genes grouped by pair sharing
+2d	S10,S11,S16,S20,S21	Fig2_counts.tsv; S20_exact_trait_set.tsv; S21_cross_gene_sharing.tsv	Fig3_a_pair_composition.tsv	Pairs and events have different units
+3a	S10,S18	Fig3_overlap.tsv	derived/S27_candidate_seed_input_footprint.tsv	Gene and event counts
+3b	S14,S16,S18,S22	S22_region_membership.tsv; Fig3_overlap.tsv	Fig3_b_chr19_incidence_matrix.tsv	rs58542926 among reference-body overlap events
+3c	S14,S16,S18,S22; GRCh37 positions	S22_region_membership.tsv; Fig3_overlap.tsv	Fig3_c_chr6_variant_trait_counts.tsv	Regional genes among Rule A retained genes
+S1a	S5,S17	FigS1_and_Table1.tsv	Fig2_M2_membership_sensitivity.tsv	Previous Figure 3A
+S1b	S6,S17	FigS1_and_Table1.tsv	Fig2_M2_membership_sensitivity.tsv	Previous Figure 3B
+Table 1	S7,S17	FigS1_and_Table1.tsv	Fig2_M2_membership_sensitivity.tsv	Descriptive odds ratios and denominators
+Table 2	S10,S16,S18	S19_gene_variant_composition.tsv; Fig3_overlap.tsv	derived/S27_candidate_seed_input_footprint.tsv	Original selected genes and retained genes
