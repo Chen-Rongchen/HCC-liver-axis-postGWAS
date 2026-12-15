@@ -1,15 +1,17 @@
-# Resubmission Descriptive Summaries and Figures
+# Reproducing the revised tables and figures
 
-Unpack this archive into a standalone directory on Linux x86-64 and run the following commands from the directory containing `pixi.toml`. On first run, Pixi installs Python, `openpyxl`, `matplotlib`, and `pillow` from `pixi.lock`. Verify the input checksums before rebuilding so regenerated outputs are not mistaken for original archive files.
+## Standalone workflow
+
+Use Linux x86-64. Extract Additional file 3 into a fresh directory or use the resubmission directory at [GitHub tag v1.0.4](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.4/resubmission). Run from the directory containing pixi.toml. The initial environment installation needs network access or a populated Pixi cache.
 
 ```sh
-sha256sum -c SHA256SUMS
-pixi run --locked python derive.py
-pixi run --locked python figures.py
-sha256sum -c expected_outputs.sha256
+pixi install --locked
+pixi run --locked python reproduce.py
 ```
 
-`frozen.xlsx` is the original submission workbook containing Tables S1-S18. `derive.py` verifies the input SHA-256 hash, allele-verified minimum-P identities, unordered within-gene pairs, numerical-floor stratification, and sample membership, then generates `Additional file 2.xlsx` (S1-S24) and the tab-delimited files under `resubmission_derived/`. Tables S19-S24 use the revised journal workbook numbering; identically numbered historical files in the v1.0.2 archive serve different roles. Table S20 contains all 56 events for the post hoc exact four-trait combination. In Table S21, events deleted at the numerical floor have blank entries in the rebuilt sharing column. In Table S22, the reference-gene-body overlap flag is defined at the gene level. Figure-to-source mappings are recorded in `figure_sources.tsv` (historical v1.0.2 sources reside under `figure_source_data/`).
+Once the locked environment is available, the second command works offline. It verifies SHA256SUMS before rebuilding, runs derive.py, rechecks the included TSV files and checks the workbook against expected_outputs.sha256. It then runs figures.py and verifies all twelve artwork files against one complete reference profile. Arial is used if installed or present as Arial*.ttf in ~/.fonts. Otherwise Matplotlib uses DejaVu Sans. Reference hashes for the latter are in fallback_figures.sha256. Other font builds can change glyph metrics and hashes. A rendering mismatch is reported separately after the numerical checks. No proprietary font files are distributed.
+
+The frozen workbook remains unchanged. Only ten S1 bibliography links change in the generated workbook, with references 6–12 mapped to 8–14. All other S1–S18 values are checked cell by cell. The scripts build S19–S24, compact audit summaries, Figures 1–3 and Figure S1 (PDF, SVG and 600 dpi PNG at 170 mm). See [field definitions](FIELDS.md) and the panel map in ../figure_sources.tsv. These scripts do not recompute scores or refit models.
 
 Table S23 groups genes by their final EUR transcription start site (TSS) block assignment from Table S9. The first row gives the total across all 283 selected genes, the next three rows partition the list into `chr6`, `other_assigned`, and `unassigned`, and the remaining 22 rows list each assigned block. Denominators are tracked separately for genes, within-gene trait pairs, and gene-trait events. Cross-gene sharing partners are always searched across all 283 selected genes rather than restricted within a block. Do not sum the total, stratum, and block rows together.
 
@@ -19,6 +21,18 @@ Table S24 records post hoc input-overlap strata. The S11 rows split within-gene 
 
 The first two rows of `Fig3_overlap.tsv` give the gene and event denominators for Figure 3a. The third row divides distinct `rs58542926` events in Table S22 by the sum of `n_min_events` in Table S18 (`154/607`), and the fourth row divides distinct genes in the local chromosome 6 interval in Table S22 by the number of Rule A retained genes in Table S18 (`62/111`). Both regional examples are post hoc descriptive summaries.
 
-`figures.py` lays out canvases in millimetres and exports PDF, SVG, and 600 dpi PNG files for Figures 1-3 and Supplementary Figure S1. Figure 1a is a conceptual schematic. Production rendering uses Arial; if Arial is unavailable, Matplotlib falls back to DejaVu Sans, which can slightly alter text widths and output hashes (inspect rendered figures at 170 mm width). `expected_outputs.sha256` records reference checksums for the generated workbook and all 12 figure files. These scripts operate exclusively on frozen records and do not rerun GWAS processing, gene scoring, or regression models. Full methodological details and field definitions are provided in `Additional file 1.pdf`.
+Figure 3d compares chromosome 6 minimum counts in the full list and among retained genes. The chromosome 6 TSS group and the narrower interval in Figure 3c have different definitions.
 
-The original v1.0.2 analysis archive is available on GitHub (`https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.2`, commit `ff885409f135137543bda1b6e2aae334a24f7d31`). This reproducibility bundle is supplied with the manuscript as `Additional file 3.zip` and is also mirrored under `resubmission/` in GitHub release `v1.0.3` (`https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.3/resubmission`).
+## Optional scans requiring external files
+
+These commands document the provenance of the supplied audit TSV files. They are separate from reproduce.py. They require the original mapping files and archived intermediate files, which are not all distributed here. Use the exact files identified in audit/mapping_chromosomes.tsv (22 raw files) and audit/input_hashes.tsv (18 additional inputs, hashes of file bytes including gzip containers). Run both scans into the same fresh output directory and compare against the archived records.
+
+```sh
+pixi run --locked python scan_mapping.py /path/to/Marginal_byChr rebuilt_audit
+pixi run --locked python scan_inputs.py /path/to/30_support_event_audit /path/to/seed_registry_coordinates.tsv /path/to/v1.0.2/derived rebuilt_audit
+diff -r audit rebuilt_audit
+```
+
+The first command reads 96,571,536 rows in Liver_eQTL_Meta_Analysis_20240305_CHR1.tsv through CHR22.tsv. It produces mapping_chromosomes, mapping_totals, duplicate_keys and affected_genes. The second needs variant_dictionary.tsv.gz, frozen_candidate_mapping_edges.tsv.gz and eleven inputs_TRAIT.tsv.gz files in the first directory, a reference registry and four files in the public derived directory. It generates the remaining six audit tables. The bundled projections support the reported counts but cannot reconstruct arbitrary raw inputs or independently repeat these source scans.
+
+The original [v1.0.2 analysis](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.2) preserves scoring and regression outputs. Its file numbers differ from journal table numbers. The earlier v1.0.3 summaries remain available at their original tag. Software licensing and citation details are in LICENSE and CITATION.cff. Original data access terms still apply.

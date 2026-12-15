@@ -1,0 +1,9 @@
+trait_a	trait_b	chr6_shared	chr6_total	other_shared	other_total
+ALP	BILI	0	14	2	50
+ALP	CIRR	0	14	23	73
+ALP	NAFLD	0	6	2	116
+AST	BILI	0	78	0	66
+AST	CIRR	0	78	22	109
+BILI	CIRR	5	107	1	67
+BILI	NAFLD	0	6	1	51
+CIRR	NAFLD	0	6	5	105

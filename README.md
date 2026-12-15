@@ -2,19 +2,18 @@
 
 Code and derived data for studying recurrent liver-trait gene evidence and regional variant inputs in hepatocellular carcinoma.
 
-## v1.0.3 Resubmission materials
+## Revised tables and figures at tag v1.0.4
 
-The standalone reproducibility workflow for the revised workbook and figures is in `resubmission/`, using its own locked Pixi environment. The original analyses and historical figure sources remain preserved in GitHub release `v1.0.2` (`https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.2`, commit `ff885409f135137543bda1b6e2aae334a24f7d31`).
+The [standalone bundle](resubmission/) matches Additional file 3. It reconstructs the 24-sheet journal workbook and four figures from the original workbook and compact audit records. Only ten bibliography cells in S1 change in the first 18 sheets. See the [workflow and external input requirements](resubmission/docs/REPRODUCIBILITY.md) and [field guide](resubmission/docs/FIELDS.md).
 
 ```sh
 cd resubmission
-sha256sum -c SHA256SUMS
-pixi run --locked python derive.py
-pixi run --locked python figures.py
-sha256sum -c expected_outputs.sha256
+pixi run --locked python reproduce.py
 ```
 
-This workflow generates `Additional file 2.xlsx`, the three main figures, and Supplementary Figure S1. Tables S1-S18 are copied unchanged from the frozen input workbook, and Tables S19-S24 are derived from those records. Source mappings, denominator definitions, and font considerations are documented in [resubmission/docs/REPRODUCIBILITY.md](resubmission/docs/REPRODUCIBILITY.md). The root-level commands below reproduce the original v1.0.2 analyses and historical figures.
+The first run requires a populated cache or network access to install the locked Linux environment. The script checks input hashes, regenerated TSVs, the workbook and a complete set of figure hashes for Arial or DejaVu Sans. Raw mapping scans are separate and require external files.
+
+The original [v1.0.2 analyses](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.2) and [v1.0.3 summaries](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.3/resubmission) remain available. The commands below run from the repository root and refer to the original analyses and historical figures.
 
 ## Run
 

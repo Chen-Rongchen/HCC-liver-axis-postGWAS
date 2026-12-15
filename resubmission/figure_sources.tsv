@@ -8,7 +8,8 @@ panel	journal_source	derived_source	v1.0.2_source	description
 3a	S10,S18	Fig3_overlap.tsv	derived/S27_candidate_seed_input_footprint.tsv	Gene and event counts
 3b	S14,S16,S18,S22	S22_region_membership.tsv; Fig3_overlap.tsv	Fig3_b_chr19_incidence_matrix.tsv	rs58542926 among reference-body overlap events
 3c	S14,S16,S18,S22; GRCh37 positions	S22_region_membership.tsv; Fig3_overlap.tsv	Fig3_c_chr6_variant_trait_counts.tsv	Regional genes among Rule A retained genes
+3d	S16,S18	Fig3_composition.tsv	new	All genes with at least one verified chromosome 6 minimum, before and after Rule A
 S1a	S5,S17	FigS1_and_Table1.tsv	Fig2_M2_membership_sensitivity.tsv	Previous Figure 3A
 S1b	S6,S17	FigS1_and_Table1.tsv	Fig2_M2_membership_sensitivity.tsv	Previous Figure 3B
 Table 1	S7,S17	FigS1_and_Table1.tsv	Fig2_M2_membership_sensitivity.tsv	Descriptive odds ratios and denominators
-Table 2	S10,S16,S18	S19_gene_variant_composition.tsv; Fig3_overlap.tsv	derived/S27_candidate_seed_input_footprint.tsv	Original selected genes and retained genes
+Table 2	S10,S16,S17,S18; audit/model_membership.tsv	Fig3_composition.tsv; regression_composition.tsv	derived/S27_candidate_seed_input_footprint.tsv	Selected list and regression sample before and after Rule A

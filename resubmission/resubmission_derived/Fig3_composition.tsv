@@ -1,0 +1,3 @@
+stage	genes	chr6_minimum	other	interval_minimum	chr6_tss	unassigned_tss
+Before Rule A	283	110	173	62	107	6
+After Rule A	111	110	1	62	107	3

@@ -37,6 +37,16 @@ def save(name, rows):
         sh.append(list(rows[0]))
         for row in rows: sh.append(list(row.values()))
 
+reference_map={6:8,7:9,8:10,9:11,10:12,11:13,12:14}
+corrected={}
+for i,r in enumerate(table(1),2):
+    old=r['main_reference_number']
+    if old in reference_map:
+        cell=wb['S1'].cell(i,list(r).index('main_reference_number')+1)
+        cell.value=reference_map[old]
+        corrected[cell.coordinate]=(old,cell.value)
+assert len(corrected)==10
+
 events=index(table(10),'event_id')
 genes=index(table(18),'gene_symbol')
 pairs=table(11)
@@ -181,7 +191,9 @@ def region_counts(level,region,members):
     ne=sum(raw[e] for e in ids)
     return dict(level=level,tss_group=region,genes=len(rows),genes_any_pair=ng,gene_fraction=round(ng/len(rows),6),
                 trait_pairs=np,shared_pairs=sp,pair_fraction=round(sp/np,6),
-                events=len(ids),shared_events=ne,event_fraction=round(ne/len(ids),6))
+                events=len(ids),shared_events=ne,event_fraction=round(ne/len(ids),6),
+                retained_by_rule_A=len(members&ret),excluded_by_rule_A=len(members-ret),
+                support_profiles=len({tuple(sorted(by_gene[g])) for g in members}))
 s23=[region_counts('total','all',set(genes))]
 s23.extend(region_counts('stratum',k,v) for k,v in regions.items())
 def block_order(block):
@@ -235,6 +247,8 @@ for sheet,cell,note in [
     ('S23','B1','Groups refer to the gene TSS assignment in EUR. They do not identify the block of a minimum-P variant.'),
     ('S23','J1','For each event in this group, the search for another gene with a verified minimum in the same trait covered all 283 selected genes, including genes outside the group.'),
     ('S23','K1','Shared events divided by events in this group. Partners may occur anywhere among the 283 selected genes.'),
+    ('S23','N1','Number of distinct complete sets of supporting traits in the row. Counts of distinct sets are not additive.'),
+    ('S24','D1','Distinct trait combinations contributing to this stratum. The eight pairs common to both assigned groups are listed in common_pairs.tsv.'),
     ('S24','B1','Post hoc comparisons. S11 groups individual within-gene pairs. S15 groups trait combinations by median overlap. Identical actual and verified sets are separate criteria on input sets.'),
     ('S24','H1','Pairs without a common verified minimum. In these data their minimum coordinates are disjoint.')]:
     field=wb[sheet][cell]
@@ -275,6 +289,78 @@ for r,expected in zip(models,[(2.63,.692,-.004,1.388),(1.55,.003,-.743,.748),(2.
         assert all(isclose(r[k],m[k]) for k in ('estimate','ci_low','ci_high'))
         if r['ancestry']=='EUR': assert (round(m['bootstrap_ci_low'],3),round(m['bootstrap_ci_high'],3))==(.063,1.404)
 save('FigS1_and_Table1',models)
+def audited(name):
+    with Path('audit',name+'.tsv').open() as f:
+        return list(csv.DictReader(f,delimiter='\t'))
+mapping=index(audited('selected_mapping'),'gene_symbol')
+assert set(mapping)==set(genes)
+refs=audited('reference_bodies')
+assert len(refs)==56
+for g,row in mapping.items():
+    assert (row['retained']=='True')==(g in ret)
+    assert bool(row['reference_bodies_hit'])==genes[g]['input_in_R']
+    assert int(row['records'])==int(row['unique_keys'])==events[next(iter(by_gene[g].values()))]['n_fixed_variants']
+wide={v['gene_symbol'] for v in variants if v['allele_verified'] and v['variant_key'].startswith('GRCh37:6:')}
+assert wide=={g for g,t in mapping.items() if t['chromosome']=='6'}==chr6|unplaced
+assert wide<=ret and len(wide)==110
+composition=[]
+for label,d in [('Before Rule A',set(genes)),('After Rule A',ret)]:
+    composition.append(dict(stage=label,genes=len(d),chr6_minimum=len(d&wide),other=len(d-wide),
+                            interval_minimum=len(d&chr6_genes),chr6_tss=len(d&chr6),unassigned_tss=len(d-assigned)))
+save('Fig3_composition',composition)
+boundary=min(int(r['start_grch37']) for r in refs if r['chromosome']=='6')
+left=min(int(mapping[g]['first_position']) for g in wide)
+right=max(int(mapping[g]['last_position']) for g in wide)
+save('chr6_coverage',[dict(genes=len(wide),records=sum(int(mapping[g]['records']) for g in wide),start=left,end=right,
+                            first_reference_start=boundary,distance_bp=boundary-right)])
+assert right<boundary
+design=audited('model_membership')
+model_counts=[]
+for anc in ['EUR','EAS']:
+    for part in ['original','retained']:
+        rows=[r for r in design if r['ancestry']==anc and (part=='original' or r['retained']=='True')]
+        report,=[r for r in models if r['part']==part and r['ancestry']==anc]
+        assert len(rows)==report['n'] and len({r['block'] for r in rows})==report['blocks']
+        model_counts.append(dict(ancestry=anc,stage=part,genes=len(rows),chromosomes=len({r['chromosome'] for r in rows}),
+                                 chr6=sum(r['chromosome']=='6' for r in rows),high=sum(r['high']=='1' for r in rows)))
+save('regression_composition',model_counts)
+per_event=index(audited('input_membership'),'event_id')
+assert per_event.keys()==events.keys()
+vmin=defaultdict(set)
+for v in variants:
+    if v['allele_verified']:vmin[v['event_id']].add(str(v['variant_index']))
+counts=Counter((events[e]['trait'],k) for e,r in per_event.items() for k in r['observed_same_trait_minima_in_input'].split(';'))
+opportunity=[]
+for e,r in sorted(per_event.items()):
+    assert int(r['actual_input_count'])==events[e]['n_actual_variants']
+    assert vmin[e]<=set(r['observed_same_trait_minima_in_input'].split(';'))
+    present=any(counts[events[e]['trait'],k]>1 for k in vmin[e])
+    assert present or not raw[e]
+    opportunity.append(dict(event_id=e,observed_minimum_in_another_input=present,also_minimum_elsewhere=raw[e]))
+assert sum(x['observed_minimum_in_another_input'] for x in opportunity)==1464
+save('minimum_input_overlap',opportunity)
+combinations_by_group=[]
+for group,members in regions.items():
+    f=Counter(tuple(sorted(by_gene[g])) for g in members)
+    combinations_by_group.extend(dict(tss_group=group,traits=';'.join(k),genes=n) for k,n in sorted(f.items()))
+save('support_profiles',combinations_by_group)
+def combo_counts(members):
+    result=defaultdict(list)
+    for p in pairs:
+        if p['gene_symbol'] in members:
+            result[tuple(sorted((p['trait_a'],p['trait_b'])))].append(int(p['shared_verified_minimum_variant']))
+    return result
+a6,other=map(combo_counts,[chr6,assigned-chr6])
+common=sorted(a6.keys()&other.keys())
+save('common_pairs',[dict(trait_a=k[0],trait_b=k[1],chr6_shared=sum(a6[k]),chr6_total=len(a6[k]),
+                           other_shared=sum(other[k]),other_total=len(other[k])) for k in common])
+assert (len(a6),len(other),len(common))==(23,24,8)
+totals,=audited('mapping_totals')
+affected={r['gene_symbol'] for r in audited('affected_genes')}
+assert not affected.intersection(genes) and not affected.intersection(r['gene_symbol'] for r in design)
+assert sum(int(r['extra_records']) for r in audited('duplicate_keys'))==int(totals['duplicates'])
+assert sum(int(r['records']) for r in audited('mapping_chromosomes'))==int(totals['records'])
+
 # Apply uniform presentation formatting and thematic tab colors across S1-S24 without altering cell values.
 tab_colors = {
     **{f'S{i}': '6C7A86' for i in (1, 2, 3, 4)},
@@ -330,7 +416,10 @@ assert b.sheetnames==[f'S{i}' for i in range(1,25)]
 audit=[]
 for n in a.sheetnames:
     x,y=list(a[n].values),list(b[n].values)
-    assert x==y,n
-    audit.append(dict(sheet=n,rows=len(x),columns=len(x[0]),unchanged=True))
+    assert len(x)==len(y) and all(len(r)==len(t) for r,t in zip(x,y))
+    diffs={xl.utils.get_column_letter(j)+str(i):(v,w) for i,(r,t) in enumerate(zip(x,y),1)
+           for j,(v,w) in enumerate(zip(r,t),1) if v!=w}
+    assert diffs==(corrected if n=='S1' else {}),n
+    audit.append(dict(sheet=n,rows=len(x),columns=len(x[0]),metadata_edits=len(diffs),analysis_cells_unchanged=True))
 save('original_cells',audit)
-print('S1-S18 cell-by-cell identical. S19-S24 row counts:', *[len(t) for t in (s19,s20,s21,s22,s23,s24)])
+print('S1-S18 identical except 10 S1 bibliography cells. S19-S24 row counts:', *[len(t) for t in (s19,s20,s21,s22,s23,s24)])

@@ -248,7 +248,7 @@ end('2')
 
 # Figure 3: reference-gene-body overlap proportions and two post hoc regional examples.
 s22=read('S22_')
-start(151)
+start(183)
 panel(1,4,'a')
 label(34,5,'Reference gene overlap',9)
 line(16,44,16,13,ink)
@@ -291,7 +291,7 @@ for j,(pat,n) in enumerate(sorted(patterns.items(),key=lambda z:sum(z[0]))):
         if flag:dot(x,y,2.35,red)
         else:ax.add_patch(p.Circle((x,y),1.67,fc='white',ec='#939FA8',lw=.72))
     label(163,y,n*sum(pat),8.8)
-for x,filled,s in [(91,True,'At minimum P'),(125,False,'Not at minimum P')]:
+for x,filled,s in [(90,True,'At minimum P'),(120,False,'Other minimum or no support')]:
     ax.add_patch(p.Circle((x,17),1.55,fc=red if filled else 'white',ec=red if filled else '#939FA8',lw=.72))
     label(x+3,17,s,8.3,'left')
 # Panel c: physical GRCh37 scale on the left linked to evenly spaced rows on the right; leader lines align positions only.
@@ -330,6 +330,26 @@ for j,k in enumerate(sorted(set(k for k,t in count))):
             x=94+i*21
             dot(x,y,3.2*(n/54)**.5,blue)
             label(x+4.1,y,n,8.3,'left')
+panel(1,155,'d')
+label(8,155,'Genes by minimum-P variant location',9,'left')
+for x,col,key in [(87,blue,'Chr6'),(107,light,'Other chromosomes')]:
+    rect(x,153.4,3.2,3.2,col)
+    label(x+4.8,155,key,8.3,'left')
+for i,r in enumerate(read('Fig3_composition')):
+    y=165+10*i
+    n,k,q=[int(r[field]) for field in ['genes','chr6_minimum','other']]
+    assert n==k+q
+    label(33,y,r['stage'],8.6,'right')
+    w=90*k/n
+    rect(37,y-3.15,w,6.3,blue)
+    rect(37+w,y-3.15,90-w,6.3,light)
+    label(37+w/2,y,k,8.5,c='white',bold=True)
+    if q>1:
+        label(37+(90+w)/2,y,q,8.5,bold=True)
+    else:
+        line(126.55,y,128.8,y,sub,.6)
+        label(130.6,y,q,8.5)
+    label(151,y,f'{k}/{n} ({k/n:.1%})',8.5,bold=True)
 end('3')
 
 # Supplementary Figure S1: Rule A retention proportions and ancestry-paired M2 regression intervals.
