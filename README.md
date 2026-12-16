@@ -2,7 +2,7 @@
 
 Code and derived data for studying recurrent liver-trait gene evidence and regional variant inputs in hepatocellular carcinoma.
 
-## Revised tables and figures at tag v1.0.4
+## Revised tables and figures at tag v1.0.5
 
 The [standalone bundle](resubmission/) matches Additional file 3. It reconstructs the 24-sheet journal workbook and four figures from the original workbook and compact audit records. Only ten bibliography cells in S1 change in the first 18 sheets. See the [workflow and external input requirements](resubmission/docs/REPRODUCIBILITY.md) and [field guide](resubmission/docs/FIELDS.md).
 
@@ -11,9 +11,9 @@ cd resubmission
 pixi run --locked python reproduce.py
 ```
 
-The first run requires a populated cache or network access to install the locked Linux environment. The script checks input hashes, regenerated TSVs, the workbook and a complete set of figure hashes for Arial or DejaVu Sans. Raw mapping scans are separate and require external files.
+The first run requires a populated cache or network access to install the locked Linux environment. The script checks input hashes, regenerated TSVs, the workbook and a complete set of figure hashes for Arial or DejaVu Sans. The standalone workflow also reproduces pairwise reference LD, random priorities under fixed mapping, nested list thresholds, block omissions and ancestry comparisons. External scans require the original files.
 
-The original [v1.0.2 analyses](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.2) and [v1.0.3 summaries](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.3/resubmission) remain available. The commands below run from the repository root and refer to the original analyses and historical figures.
+The original [v1.0.2 analyses](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.2), [v1.0.3 summaries](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.3/resubmission) and [v1.0.4 audit](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.4/resubmission) remain available. The commands below run from the repository root and refer to the original analyses and historical figures.
 
 ## Run
 

@@ -1,8 +1,8 @@
 panel	journal_source	derived_source	v1.0.2_source	description
 1a	Methods	figures.py	concept only	Illustrative variant identities and gene exclusion
-1b	S5,S10,S17,S18	FigS1_and_Table1.tsv; S19_gene_variant_composition.tsv; S21_cross_gene_sharing.tsv	Fig1_analysis_populations.tsv	Schematic input glyphs and rank examples; observed sizes for three analysis sets
+1b	S5,S10,S17,S18; audit/rank_selection.tsv	rank_comparison.tsv; FigS1_and_Table1.tsv; S19_gene_variant_composition.tsv; S21_cross_gene_sharing.tsv	Fig1_analysis_populations.tsv	Schematic input glyphs and rank examples; observed sizes for three analysis sets
 2a	S10,S16,S19	S19_gene_variant_composition.tsv	new	Verified minima per gene for exactly four traits
-2b	S10,S16,S18,S20	S20_exact_trait_set.tsv	new	Complete four-trait subset
+2b	S10,S16,S18,S20; audit/reference_products.tsv	ld_pairs.tsv; S20_exact_trait_set.tsv	new	Complete four-trait subset
 2c	S11,S13,S19	S19_gene_variant_composition.tsv; Fig2_counts.tsv	new	Genes grouped by pair sharing
 2d	S10,S11,S16,S20,S21	Fig2_counts.tsv; S20_exact_trait_set.tsv; S21_cross_gene_sharing.tsv	Fig3_a_pair_composition.tsv	Pairs and events have different units
 3a	S10,S18	Fig3_overlap.tsv	derived/S27_candidate_seed_input_footprint.tsv	Gene and event counts

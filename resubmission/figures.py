@@ -138,7 +138,7 @@ line(90,78,93,78);line(88,106,93,106);line(93,78,93,106)
 line(98,72,98,112)
 for i,(title,criteria,info) in enumerate([
     ('HCC top 5% enrichment','B ≥ 1 vs. B = 0',f'{eur:,} EUR  /  {eas:,} EAS genes'),
-    ('Minimum-P variant tracing','B ≥ 4 and EUR HCC top 5%',f'{len(genes)} genes  /  {len(events):,} events'),
+    ('Minimum-P variant tracing',f"B ≥ 4 ({read('rank_comparison')[0]['B_ge_4']}) → EUR HCC top 5%",f'{len(genes)} genes  /  {len(events):,} events'),
     ('Adjusted HCC rank difference','B ≥ 4 vs. B = 1–3',f'{n:,} genes  /  {retained:,} after Rule A')]):
     y=72+20*i
     primary=i==1

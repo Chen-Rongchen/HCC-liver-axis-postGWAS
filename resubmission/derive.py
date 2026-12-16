@@ -423,3 +423,116 @@ for n in a.sheetnames:
     audit.append(dict(sheet=n,rows=len(x),columns=len(x[0]),metadata_edits=len(diffs),analysis_cells_unchanged=True))
 save('original_cells',audit)
 print('S1-S18 identical except 10 S1 bibliography cells. S19-S24 row counts:', *[len(t) for t in (s19,s20,s21,s22,s23,s24)])
+
+# Post hoc analyses use compact, aggregate inputs and leave the workbook unchanged.
+import numpy as np
+
+ref_stats=index(audited('reference_variants'),'key')
+products={(r['key_a'],r['key_b']):int(r['sum_products']) for r in audited('reference_products')}
+four_keys={g:sorted(set.union(*(verified[e] for e in by_gene[g].values()))) for g in four}
+assert set(ref_stats)==set().union(*four_keys.values()) and len(ref_stats)==20
+pair_genes=defaultdict(list)
+for g,keys in four_keys.items():
+    for p in combinations(keys,2):
+        pair_genes[p].append(g)
+assert products.keys()==pair_genes.keys() and len(products)==23
+labels={r['variant_key']:r['display_id'] for r in s20}
+ld={}
+ld_pairs=[]
+for (a,b),xy in sorted(products.items()):
+    x,y=ref_stats[a],ref_stats[b]
+    n=int(x['n'])
+    assert n==int(y['n'])==503
+    sx,sy=int(x['dosage_sum']),int(y['dosage_sum'])
+    vx=n*int(x['sum_squares'])-sx**2
+    vy=n*int(y['sum_squares'])-sy**2
+    r2=(n*xy-sx*sy)**2/(vx*vy)
+    ld[a,b]=r2
+    gs=sorted(pair_genes[a,b])
+    ld_pairs.append(dict(key_a=a,key_b=b,rsid_a=x['rsid'],rsid_b=y['rsid'],
+                         fig2b_a=labels.get(a,''),fig2b_b=labels.get(b,''),n=n,r2=round(r2,9),
+                         genes=len(gs),symbols=';'.join(gs)))
+save('ld_pairs',ld_pairs)
+ld_genes=[]
+for g,keys in sorted(four_keys.items()):
+    values=[ld[p] for p in combinations(keys,2)]
+    pos=[int(k.split(':')[2]) for k in keys]
+    ld_genes.append(dict(gene_symbol=g,fig2b=g in chosen,variants=len(keys),span_bp=max(pos)-min(pos),
+                         pairs=len(values),max_r2=round(max(values),9) if values else '',
+                         min_r2=round(min(values),9) if values else '',
+                         any_ge_080=any(v>=.8 for v in values) if values else '',
+                         all_ge_080=all(v>=.8 for v in values) if values else ''))
+save('ld_genes',ld_genes)
+assert (sum(v>=.8 for v in ld.values()),sum(v<.2 for v in ld.values()))==(6,8)
+assert sum(r['any_ge_080'] for r in ld_genes if r['pairs'])==64
+
+# Preserve each observed input set and verification status. Within a trait,
+# variants with the same membership and status compete as a single group:
+# the minimum of m independent Exp(1) priorities has distribution Exp(m).
+def priority_reference():
+    groups=defaultdict(list)
+    for row in audited('priority_groups'):
+        groups[row['trait']].append(row)
+    rng=np.random.default_rng(3499)
+    total=np.zeros(5000,dtype=int)
+    summaries=[]
+    for t,rows in sorted(groups.items()):
+        ids=[e for e,r in events.items() if r['trait']==t and e not in floor]
+        members={e:[] for e in ids}
+        for j,row in enumerate(rows):
+            for e in row['event_ids'].split(';'):
+                members[e].append(j)
+        sizes=np.array([int(row['variants']) for row in rows])
+        valid=np.array([row['verified']=='True' for row in rows])
+        draws=rng.exponential(size=(len(rows),len(total)))/sizes[:,None]
+        winners=[]
+        for e,ii in members.items():
+            assert sizes[ii].sum()==events[e]['n_actual_variants']
+            assert sizes[ii][valid[ii]].sum()==events[e]['n_allele_verified_variants']
+            winners.append(np.array(ii)[draws[ii].argmin(axis=0)])
+        ordered=np.sort(np.stack(winners,axis=1),axis=1)
+        same=ordered[:,1:]==ordered[:,:-1]
+        hits=np.pad(same,((0,0),(1,0)))|np.pad(same,((0,0),(0,1)))
+        counts=(hits&valid[ordered]).sum(axis=1)
+        total+=counts
+        summaries.append((t,len(ids),sum(again[e] for e in ids),counts))
+    summaries.append(('all',len(again),sum(again.values()),total))
+    save('priority_draws',[dict(draw=i+1,shared_events=int(c)) for i,c in enumerate(total)])
+    save('priority_summary',[dict(trait=t,events=n,observed_shared=o,observed_fraction=o/n,
+          simulated_mean_fraction=float(c.mean()/n),q025=float(np.quantile(c,.025)/n),
+          median=float(np.median(c)/n),q975=float(np.quantile(c,.975)/n),
+          draws_le_observed=int((c<=o).sum()),draws=len(c)) for t,n,o,c in summaries])
+    assert int(total.sum())==7105201 and (total<=1409).sum()==342
+priority_reference()
+
+# Nested shortlists require new cross-gene partners for every cutoff.
+ranking=index(audited('rank_selection'),'gene_symbol')
+def selected(ancestry,q,b):
+    col=ancestry+'_fraction'
+    return {g for g,r in ranking.items() if int(r['B'])>=b and r[col] and float(r[col])<=q}
+common_ranks={g for g,r in ranking.items() if r['EUR_fraction'] and r['EAS_fraction']}
+eur5,eas5=[selected(a,.05,4) for a in ('EUR','EAS')]
+assert eur5==set(genes) and eur5<=common_ranks
+assert (len(ranking),len(common_ranks),len(eas5),len(eas5&eur5))==(647,609,101,20)
+save('rank_comparison',[dict(B_ge_4=len(ranking),EUR_evaluable=sum(bool(r['EUR_fraction']) for r in ranking.values()),
+   both_evaluable=len(common_ranks),EUR_top5=len(eur5&common_ranks),EAS_top5=len(eas5&common_ranks),
+   both_top5=len(eur5&eas5),neither_top5=len(common_ranks-eur5-eas5))])
+sensitivity=[]
+for q,b in [(.05,4),(.025,4),(.01,4),(.05,5),(.05,6)]:
+    subset=selected('EUR',q,b)
+    matches=reuse([e for e,r in events.items() if r['gene_symbol'] in subset])
+    records=[r for r in s19 if r['gene_symbol'] in subset]
+    sensitivity.append(dict(eur_limit=q,min_B=b,genes=len(subset),shared_events=sum(matches.values()),
+        events=len(matches),fraction=sum(matches.values())/len(matches),
+        any_shared_pair_genes=sum(r['shared_pairs']>0 for r in records),
+        shared_pairs=sum(r['shared_pairs'] for r in records),pairs=sum(r['pairs'] for r in records)))
+save('thresholds',sensitivity)
+loo=[]
+for group in ('chr6','other_assigned'):
+    gs=regions[group]
+    for block in sorted({blocks[g] for g in gs},key=block_order):
+        keep=[g for g in gs if blocks[g]!=block]
+        n=sum(shared[g]>0 for g in keep)
+        loo.append(dict(tss_group=group,omitted_block=block,genes=len(keep),any_shared=n,fraction=n/len(keep)))
+save('block_omissions',loo)
+print('Verified 23 reference LD pairs, 5000 priority draws, 5 shortlist definitions and 22 block omissions.')

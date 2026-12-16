@@ -2,7 +2,7 @@
 
 ## Standalone workflow
 
-Use Linux x86-64. Extract Additional file 3 into a fresh directory or use the resubmission directory at [GitHub tag v1.0.4](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.4/resubmission). Run from the directory containing pixi.toml. The initial environment installation needs network access or a populated Pixi cache.
+Use Linux x86-64. Extract Additional file 3 into a fresh directory or use the resubmission directory at [GitHub tag v1.0.5](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.5/resubmission). Run from the directory containing pixi.toml. The initial environment installation needs network access or a populated Pixi cache.
 
 ```sh
 pixi install --locked
@@ -23,16 +23,19 @@ The first two rows of `Fig3_overlap.tsv` give the gene and event denominators fo
 
 Figure 3d compares chromosome 6 minimum counts in the full list and among retained genes. The chromosome 6 TSS group and the narrower interval in Figure 3c have different definitions.
 
+The current version also reconstructs the reference LD results, the 5,000 random-priority draws, two ancestry-specific lists, five nested EUR selections and 22 single-block omissions. The reference experiment holds support and input membership fixed. It does not model LD or repeat the original selection. The dosage moments, assignment counts, derived results and random seed are sufficient for offline reproduction. All outputs are described in [the field guide](FIELDS.md).
+
 ## Optional scans requiring external files
 
-These commands document the provenance of the supplied audit TSV files. They are separate from reproduce.py. They require the original mapping files and archived intermediate files, which are not all distributed here. Use the exact files identified in audit/mapping_chromosomes.tsv (22 raw files) and audit/input_hashes.tsv (18 additional inputs, hashes of file bytes including gzip containers). Run both scans into the same fresh output directory and compare against the archived records.
+These commands document the provenance of the supplied audit TSV files. They are separate from reproduce.py. They require the original mapping files and archived intermediate files, which are not all distributed here. Use the exact files identified in audit/mapping_chromosomes.tsv (22 raw files) and audit/input_hashes.tsv (18 additional inputs, hashes of file bytes including gzip containers). Run all three scans into the same fresh output directory and compare against the archived records.
 
 ```sh
 pixi run --locked python scan_mapping.py /path/to/Marginal_byChr rebuilt_audit
 pixi run --locked python scan_inputs.py /path/to/30_support_event_audit /path/to/seed_registry_coordinates.tsv /path/to/v1.0.2/derived rebuilt_audit
+pixi run --locked python scan_reference.py /path/to/1kg_v3_extracted/EUR rebuilt_audit
 diff -r audit rebuilt_audit
 ```
 
-The first command reads 96,571,536 rows in Liver_eQTL_Meta_Analysis_20240305_CHR1.tsv through CHR22.tsv. It produces mapping_chromosomes, mapping_totals, duplicate_keys and affected_genes. The second needs variant_dictionary.tsv.gz, frozen_candidate_mapping_edges.tsv.gz and eleven inputs_TRAIT.tsv.gz files in the first directory, a reference registry and four files in the public derived directory. It generates the remaining six audit tables. The bundled projections support the reported counts but cannot reconstruct arbitrary raw inputs or independently repeat these source scans.
+The first command reads 96,571,536 rows in Liver_eQTL_Meta_Analysis_20240305_CHR1.tsv through CHR22.tsv. It produces mapping_chromosomes, mapping_totals, duplicate_keys and affected_genes. The second needs variant_dictionary.tsv.gz, frozen_candidate_mapping_edges.tsv.gz and eleven inputs_TRAIT.tsv.gz files in the first directory, a reference registry and four files in the public derived directory. It generates eight tables including rank membership and priority groups. The third command reads the EUR.bed, EUR.bim and EUR.fam files identified by audit/reference_hashes.tsv. The prefix is supplied without an extension. It exports allele-count moments and pairwise products from the 503-person Phase 3 European reference panel. No individual-level genotypes are bundled. The bundled projections support the reported counts but cannot reconstruct arbitrary raw inputs or independently repeat these source scans.
 
-The original [v1.0.2 analysis](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.2) preserves scoring and regression outputs. Its file numbers differ from journal table numbers. The earlier v1.0.3 summaries remain available at their original tag. Software licensing and citation details are in LICENSE and CITATION.cff. Original data access terms still apply.
+The original [v1.0.2 analysis](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.2) preserves scoring and regression outputs. Its file numbers differ from journal table numbers. The v1.0.3 and v1.0.4 workflows remain at their original tags. Software licensing and citation details are in LICENSE and CITATION.cff. Original data access terms still apply.
