@@ -2,7 +2,7 @@
 
 ## Standalone workflow
 
-Use Linux x86-64. Extract Additional file 3 into a fresh directory or use the resubmission directory at [GitHub tag v1.0.5](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.5/resubmission). Run from the directory containing pixi.toml. The initial environment installation needs network access or a populated Pixi cache.
+On Linux x86-64, download the [repository at tag v1.0.6](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.6) and change to the resubmission directory containing pixi.toml. The initial environment installation needs network access or a populated Pixi cache.
 
 ```sh
 pixi install --locked

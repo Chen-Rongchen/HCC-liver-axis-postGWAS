@@ -1,6 +1,6 @@
 # Reproducibility notes
 
-The standalone v1.0.3 resubmission scripts and derived data are documented in [resubmission/docs/REPRODUCIBILITY.md](../resubmission/docs/REPRODUCIBILITY.md). The sections below describe the original v1.0.2 model and figure-rendering workflows. The root `CURRENT_MANIFEST.tsv` covers the full release, whereas `resubmission/SHA256SUMS` covers the resubmission bundle alone.
+The v1.0.6 scripts and derived data for the revised analyses are documented in [resubmission/docs/REPRODUCIBILITY.md](../resubmission/docs/REPRODUCIBILITY.md). The sections below describe the original v1.0.2 model and figure-rendering workflows. The root `CURRENT_MANIFEST.tsv` covers the full release, whereas `resubmission/SHA256SUMS` covers the resubmission bundle alone.
 
 The archive contains corrected mapped-input scores, unmasked model members and design matrices, existing model estimates, Rule A membership/results, source tables and nomenclature validation outputs. CURRENT_MANIFEST.tsv identifies the files by SHA-256. Source files cited in supplementary tables S4/S7 are retained in this snapshot; metadata/retained_source_files.tsv records their original hashes. The historical pixi manifest is separate from the current environment manifest.
 
