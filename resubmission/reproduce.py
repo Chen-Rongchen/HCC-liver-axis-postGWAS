@@ -1,7 +1,7 @@
 """Rebuild and verify the supplementary workbook, derived tables and artwork."""
 from pathlib import Path
 from hashlib import sha256
-import os, subprocess, sys
+import argparse, os, subprocess, sys
 
 os.chdir(Path(__file__).resolve().parent)
 
@@ -16,6 +16,9 @@ def verify(records):
     if failed:
         raise SystemExit('SHA-256 mismatch: '+', '.join(failed))
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--fallback-font', action='store_true', help='Render all figures in DejaVu Sans.')
+args = parser.parse_args()
 inputs=manifest('SHA256SUMS')
 verify(inputs)
 print('Archive SHA-256 verified:',len(inputs),'files',flush=True)
@@ -25,7 +28,10 @@ expected=manifest('expected_outputs.sha256')
 book='Additional file 2.xlsx'
 verify({book:expected.pop(book)})
 print('Verified workbook and all derived TSV files.',flush=True)
-subprocess.run([sys.executable,'figures.py'],check=True)
+render = [sys.executable, 'figures.py']
+if args.fallback_font:
+    render.append('--fallback-font')
+subprocess.run(render, check=True)
 fallback=manifest('fallback_figures.sha256')
 for font,profile in [('Arial',expected),('DejaVu Sans',fallback)]:
     if not mismatches(profile):

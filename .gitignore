@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .DS_Store
 figures/
+
+/resubmission/Additional file 2.xlsx
+/resubmission/Figures/

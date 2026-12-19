@@ -1,31 +1,29 @@
 # HCC liver-trait evidence
 
-Code and derived data for studying recurrent liver-trait gene evidence and regional variant inputs in hepatocellular carcinoma.
+This repository provides code and derived data for tracing minimum-P variants across liver traits and genes prioritized for hepatocellular carcinoma.
 
-## Revised tables and figures at tag v1.0.6
+## Reproduce the manuscript tables and figures
 
-The [resubmission directory](resubmission/) contains the scripts and aggregate inputs for the manuscript. The workflow reconstructs the 24-sheet journal workbook and four figures from the original workbook and compact audit records. Only ten bibliography cells in S1 change in the first 18 sheets. See the [workflow and external input requirements](resubmission/docs/REPRODUCIBILITY.md) and [field guide](resubmission/docs/FIELDS.md).
+Download or clone the full repository. From the repository root on Linux x86-64, run
 
 ```sh
 cd resubmission
 pixi run --locked python reproduce.py
 ```
 
-The first run requires a populated cache or network access to install the locked Linux environment. The script checks input hashes, regenerated TSVs, the workbook and a complete set of figure hashes for Arial or DejaVu Sans. The standalone workflow also reproduces pairwise reference LD, random priorities under fixed mapping, nested list thresholds, block omissions and ancestry comparisons. External scans require the original files.
+The workflow builds the 24-sheet `Additional file 2.xlsx` and writes Figures 1–3 and S1 to `Figures/` in PDF, SVG and PNG formats. It verifies the inputs, derived tables, workbook and artwork against SHA-256 checksums. The workbook uses two model input tables in the repository's `derived/` directory. No manuscript, reviewer correspondence or raw genotypes are needed.
 
-Version [v1.0.6](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.6/resubmission) updates documentation, citation metadata and checksums. The scripts, data and expected output hashes are identical to v1.0.5.
+The first run needs a populated Pixi cache or network access. The submitted PDFs use Arial. The workflow also checks a DejaVu Sans rendering for systems without Arial. See the [reproduction instructions](resubmission/docs/REPRODUCIBILITY.md) for font selection, the [field guide](resubmission/docs/FIELDS.md) for definitions and the [panel map](resubmission/figure_sources.tsv) for data sources.
 
-The original [v1.0.2 analyses](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.2), [v1.0.3 summaries](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.3/resubmission) and [v1.0.4 audit](https://github.com/Chen-Rongchen/HCC-liver-axis-postGWAS/tree/v1.0.4/resubmission) remain available. The commands below run from the repository root and refer to the original analyses and historical figures.
+## Original scoring and regression analyses
 
-## Run
+Run these commands at the repository root to check the archived model inputs, replay the original unmasked models and render the historical figures.
 
 ```sh
 pixi run check
 pixi run replay-models
 pixi run python code/render_figures.py
 ```
-
-The first two commands validate the archived model inputs and reproduce existing unmasked model estimates. The plotting command renders three figures from frozen source tables.
 
 ## Files
 

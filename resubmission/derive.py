@@ -5,7 +5,7 @@ from itertools import combinations
 from hashlib import sha256
 from statistics import median
 from math import isclose
-from zipfile import ZipFile, ZIP_DEFLATED
+from submission_tables import publish
 from io import BytesIO
 from datetime import datetime
 import csv
@@ -399,19 +399,11 @@ for name in wb.sheetnames:
                     max_len = len(sval)
         sh.column_dimensions[get_column_letter(col_idx)].width = min(42, max(10, max_len + 3))
 
-# Fix internal ZIP timestamps so workbook SHA-256 hashes remain deterministic across runs.
-import re
-buf=BytesIO()
+# Audit the 24-sheet intermediate workbook before formatting it for publication.
+buf = BytesIO()
 wb.save(buf)
-dest=Path('Additional file 2.xlsx')
-with ZipFile(buf) as z, ZipFile(dest,'w',ZIP_DEFLATED) as target:
-    for item in z.infolist():
-        data=z.read(item)
-        if item.filename=='docProps/core.xml':
-            data=re.sub(rb'(<dcterms:modified[^>]*>).*?(</dcterms:modified>)',rb'\g<1>2026-12-14T00:00:00Z\2',data)
-        item.date_time=(2026,12,14,0,0,0)
-        target.writestr(item,data)
-a,b=map(lambda p:xl.load_workbook(p,read_only=True),(src,dest))
+a = xl.load_workbook(src, read_only=True)
+b = xl.load_workbook(buf, read_only=True)
 assert b.sheetnames==[f'S{i}' for i in range(1,25)]
 audit=[]
 for n in a.sheetnames:
@@ -422,7 +414,10 @@ for n in a.sheetnames:
     assert diffs==(corrected if n=='S1' else {}),n
     audit.append(dict(sheet=n,rows=len(x),columns=len(x[0]),metadata_edits=len(diffs),analysis_cells_unchanged=True))
 save('original_cells',audit)
-print('S1-S18 identical except 10 S1 bibliography cells. S19-S24 row counts:', *[len(t) for t in (s19,s20,s21,s22,s23,s24)])
+a.close()
+b.close()
+print('Intermediate workbook: only 10 S1 references changed in S1-S18. S19-S24 rows:', *[len(t) for t in (s19,s20,s21,s22,s23,s24)])
+publish(buf, Path('Additional file 2.xlsx'))
 
 # Post hoc analyses use compact, aggregate inputs and leave the workbook unchanged.
 import numpy as np

@@ -5,11 +5,14 @@ All positions are 1-based GRCh37. Keep the frozen gene symbol as a join key even
 | Records | Unit and interpretation |
 | --- | --- |
 | S1 | One source per liver trait. `main_reference_number` points to the current article bibliography. |
+| S3 | Role of each data resource. The 1000 Genomes EUR genotypes provide reference LD for 23 unique variant pairs. |
+| S4 | Implemented parameter names and values. The original source records are in [the parameter table](../../supplementary_source_tsv/S04_Table_M4_Implemented_parameters.tsv). |
+| S6 | Each row reports a model contrast and its group sizes. The coefficient compares the first group with the second. For overall models the first group has at least one supporting trait. The separate field `n_B_ge_4` counts genes with at least four supporting traits in that sample. |
 | S9 | One selected gene. `audit_final_EUR_block` is the final European transcription start site (TSS) block. Six genes lack this assignment. |
 | S10 | One supported gene–trait event, joined by `event_id`. B counts supporting liver traits. S equals one minus the smallest liver-trait rank fraction. Fixed inputs are mapped positions, actual inputs are available for this trait, and verified inputs also pass allele checks. Ties can produce several minimum records per event. |
 | S11 | One unordered pair of supporting traits within one gene. Jaccard is the intersection size divided by the union size. Actual and verified input equality use their respective sets. Sharing requires at least one common allele-verified minimum. |
 | S16 | One minimum record. `variant_index` is the frozen dictionary index. `variant_key` identifies build, chromosome, position and unordered allele pair. Coordinate equality alone does not verify identity. The EUR block here refers to the variant. |
-| S18 | One gene. `n_min_events` counts events with minima in R. `any_min_in_R`, `tss_in_R` and `input_in_R` describe minimum, original TSS and any fixed input overlap. Rule A excludes a gene if its original TSS or any mapped position overlaps R. The later TSS audit does not redefine membership. |
+| S18 | One gene. `n_min_events` counts events with minima in R. `any_min_in_R`, `tss_in_R` and `input_in_R` describe minimum, original TSS and any fixed input overlap. Rule A excludes a gene if its original TSS or any mapped position overlaps R. The later TSS audit preserves membership. The 35 initially unresolved TSS records and the six missing final block assignments refer to different checks. |
 | S19–S20 | Gene counts and all events for a selected four-trait profile. All, some and none refer to the fraction of within-gene trait pairs sharing a minimum. The S20 overlap and retention flags are gene-level. |
 | S21 | A shared event has a verified minimum in common with another gene for the same trait. Rebuilt sharing omits numerical-floor events and searches again. Blank rebuilt flags mark omitted events. |
 | S22 | One regional event–variant record. Count distinct genes or events as indicated. `any_min_in_R` pertains to the whole gene. |
