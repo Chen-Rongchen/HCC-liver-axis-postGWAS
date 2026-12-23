@@ -29,6 +29,8 @@ pixi run python code/render_figures.py
 
 - `code/`, `config/`: analysis code and settings.
 - `derived/`, `supplementary_source_tsv/`, `figure_source_data/`: derived inputs and results.
-- `metadata/`, `source_snapshot/`, `revision_source/`, `nomenclature/`: source records and validation files.
+- `metadata/`, `revision_source/`, `nomenclature/`: archived metadata and validation records from earlier stages.
+
+The `resubmission/` directory is the active reproduction entry point for the current manuscript (`Supplementary File S2.xlsx` and Figures 1–3 and S1). Root directories (`derived/`, `config/`, `metadata/`, `revision_source/` and `supplementary_source_tsv/`) preserve historical stage archives and scoring inputs, including fields from earlier exploratory analyses that are not used for inference in the current manuscript.
 
 See [reproducibility notes](docs/REPRODUCIBILITY.md) for scope and source details. Raw GWAS data remain subject to their original access terms.
