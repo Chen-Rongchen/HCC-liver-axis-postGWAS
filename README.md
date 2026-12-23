@@ -11,9 +11,9 @@ cd resubmission
 pixi run --locked python reproduce.py
 ```
 
-The workflow builds the 24-sheet `Additional file 2.xlsx` and writes Figures 1–3 and S1 to `Figures/` in PDF, SVG and PNG formats. It verifies the inputs, derived tables, workbook and artwork against SHA-256 checksums. The workbook uses two model input tables in the repository's `derived/` directory. No manuscript, reviewer correspondence or raw genotypes are needed.
+The workflow builds the 24-sheet `Supplementary File S2.xlsx` and writes Figures 1–3 and S1 to `Figures/` in PDF, SVG and PNG formats. It verifies the inputs, derived tables, workbook and artwork against SHA-256 checksums. The workbook uses two model input tables in the repository's `derived/` directory. No manuscript, reviewer correspondence or raw genotypes are needed.
 
-The first run needs a populated Pixi cache or network access. The submitted PDFs use Arial. The workflow also checks a DejaVu Sans rendering for systems without Arial. See the [reproduction instructions](resubmission/docs/REPRODUCIBILITY.md) for font selection, the [field guide](resubmission/docs/FIELDS.md) for definitions and the [panel map](resubmission/figure_sources.tsv) for data sources.
+The first run needs a populated Pixi cache or network access. The manuscript embeds the 600 dpi PNG files rendered with Arial. The workflow also checks a DejaVu Sans rendering for systems without Arial. See the [reproduction instructions](resubmission/docs/REPRODUCIBILITY.md) for font selection, the [field guide](resubmission/docs/FIELDS.md) for definitions and the [panel map](resubmission/figure_sources.tsv) for data sources.
 
 ## Original scoring and regression analyses
 

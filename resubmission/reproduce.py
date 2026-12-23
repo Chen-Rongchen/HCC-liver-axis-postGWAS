@@ -25,7 +25,7 @@ print('Archive SHA-256 verified:',len(inputs),'files',flush=True)
 subprocess.run([sys.executable,'derive.py'],check=True)
 verify(inputs)
 expected=manifest('expected_outputs.sha256')
-book='Additional file 2.xlsx'
+book='Supplementary File S2.xlsx'
 verify({book:expected.pop(book)})
 print('Verified workbook and all derived TSV files.',flush=True)
 render = [sys.executable, 'figures.py']

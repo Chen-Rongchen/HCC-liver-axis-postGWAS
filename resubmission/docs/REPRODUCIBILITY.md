@@ -15,7 +15,7 @@ Once the locked environment is available, this command works offline. It checks 
 
 `derive.py` reads `frozen.xlsx` without modifying it. It updates ten S1 bibliography numbers and checks all other S1–S18 cells in the intermediate workbook against the original. The audit in `resubmission_derived/original_cells.tsv` describes this stage. The same script builds S19–S24 and reproduces the reference LD, random priorities, threshold and regional summaries.
 
-`submission_tables.py` prepares the final 24-sheet `Additional file 2.xlsx`. It standardizes two S1 labels, clarifies the role of the reference panel in S3, removes internal source fields from S3 and S4, reports the actual comparison groups and counts in S6 and omits a plotting flag from S20. It derives the overall model counts from `../derived/boundary_analysis_source.tsv` and `../derived/neutral_analysis_source.tsv`. Both inputs are checked by hash. The saved scores, model estimates, intervals and Rule A membership remain unchanged.
+`submission_tables.py` prepares the final 24-sheet `Supplementary File S2.xlsx`. It standardizes two S1 labels, clarifies the role of the reference panel in S3, removes internal source fields from S3 and S4, reports the actual comparison groups and counts in S6 and omits a plotting flag from S20. It derives the overall model counts from `../derived/boundary_analysis_source.tsv` and `../derived/neutral_analysis_source.tsv`. Both inputs are checked by hash. The saved scores, model estimates, intervals and Rule A membership remain unchanged.
 
 ### Figures and fonts
 

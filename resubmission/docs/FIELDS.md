@@ -1,6 +1,6 @@
 # Field guide for the journal workbook and audit records
 
-All positions are 1-based GRCh37. Keep the frozen gene symbol as a join key even if the reporting symbol has changed. Reference gene bodies (R) are the union of 56 inclusive start-to-end intervals in `audit/reference_bodies.tsv`. See Additional file 1 for the scoring, ranking, masking, nomenclature and regression methods.
+All positions are 1-based GRCh37. Keep the frozen gene symbol as a join key even if the reporting symbol has changed. Reference gene bodies (R) are the union of 56 inclusive start-to-end intervals in `audit/reference_bodies.tsv`. See the supplementary methods (Supplementary File S1) for the scoring, ranking, masking, nomenclature and regression methods.
 
 | Records | Unit and interpretation |
 | --- | --- |

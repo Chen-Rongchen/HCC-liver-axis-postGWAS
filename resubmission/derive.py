@@ -417,7 +417,7 @@ save('original_cells',audit)
 a.close()
 b.close()
 print('Intermediate workbook: only 10 S1 references changed in S1-S18. S19-S24 rows:', *[len(t) for t in (s19,s20,s21,s22,s23,s24)])
-publish(buf, Path('Additional file 2.xlsx'))
+publish(buf, Path('Supplementary File S2.xlsx'))
 
 # Post hoc analyses use compact, aggregate inputs and leave the workbook unchanged.
 import numpy as np
