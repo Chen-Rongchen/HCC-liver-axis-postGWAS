@@ -153,15 +153,15 @@ def figure1():
     square_key(key_x[2],key_y,light,'Other ranks')
     # DejaVu Sans needs extra space at the two outer edges of panel b.
     text(15 if use_arial else 15.8,66+dy,'11 liver-trait GWAS',8.1)
-    text(47.2,66+dy,'Trait support',8.2)
-    text(73.5,66+dy,'Trait count (B)',8.2)
+    text(47.2,66+dy,'Liver traits',8.2)
+    text(74.0,66+dy,'Supporting traits',8.2)
     gwas(4.5,86.8+dy,teal)
     arrow(28.2,79.5+dy,32.2,79.5+dy)
     for j,pattern in enumerate(['11110000000','11110000000','00001000100','00000000000']):
         y=72+dy+j*5.05
         for k,flag in enumerate(pattern):
             box(34+k*2.43,y-1.78,2.08,3.56,teal if flag=='1' else light)
-        text(73.5,y,pattern.count('1'),8.5)
+        text(74.0,y,pattern.count('1'),8.5)
     text(15,95+dy,'HCC GWAS',8.2)
     gwas(4.5,112.8+dy,blue)
     text(56.6,95+dy,'HCC gene ranks',8.2)
@@ -180,9 +180,9 @@ def figure1():
     dot(83,90.5+dy,.68,sub)
     dot(89,90.5+dy,.68,sub)
     for j,(y,header,desc) in enumerate([
-        (70.7+dy,'HCC top 5% enrichment (B ≥ 1 vs. B = 0)',f'{eur:,} EUR genes, {eas:,} EAS genes'),
-        (90.5+dy,'Primary variant analysis (B ≥ 4, EUR HCC top 5%)',f'{len(genes)} of {n4} genes, {len(events):,} gene–trait events'),
-        (109.7+dy,'Secondary regression (B ≥ 4 vs. B = 1–3)',f'{n:,} genes, {retained:,} after positional exclusion')]):
+        (70.7+dy,'HCC top 5% enrichment (any vs. no support)',f'{eur:,} EUR genes, {eas:,} EAS genes'),
+        (90.5+dy,'Variant tracing (≥4 traits, EUR HCC top 5%)',f'{len(genes)} of {n4} genes, {len(events):,} gene–trait events'),
+        (109.7+dy,'Adjusted HCC ranks (≥4 vs. 1–3 traits)',f'{n:,} genes, {retained:,} after positional exclusion')]):
         arrow(89,y,95,y,blue if j==1 else sub,1.0 if j==1 else .65)
         text(97.1,y-2.75,header,8.4 if use_arial else 7.9,'left')
         text(97.1,y+2.75,desc,8.3,'left')
