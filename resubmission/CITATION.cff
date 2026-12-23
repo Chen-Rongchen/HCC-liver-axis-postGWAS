@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this code or its derived results, please cite this repository and the associated article."
-title: "Regional variant inputs and recurrent liver-trait gene evidence in hepatocellular carcinoma"
+title: "Shared and distinct minimum-P variants among genes with recurrent liver-trait support and high hepatocellular carcinoma association ranks"
 type: software
-version: v1.0.6
-date-released: 2026-12-19
+version: "2026.12.24"
+date-released: 2026-12-24
 authors:
   - family-names: Chen
     given-names: Rongchen

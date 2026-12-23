@@ -7,7 +7,7 @@ import json
 import xml.etree.ElementTree as ET
 import cairosvg
 
-# 1. 输入与统一样式：所有数据来自冻结图源，只有版式变化。
+# 1. Inputs and shared styling: all data come from frozen display sources; layout only.
 NS = 'http://www.w3.org/2000/svg'
 ET.register_namespace('', NS)
 W = 510
@@ -66,7 +66,7 @@ def render(source,out):
     hashes['Fig3_b_chr19_event_edges.tsv']=hashlib.sha256((source/'Fig3_b_chr19_event_edges.tsv').read_bytes()).hexdigest()
     assert len(events)==154
 
-    # 2. 图 1：两个独立总体；两种触发条件按 OR 组合，不暗示因果分解。
+    # 2. Figure 1: two distinct populations; trigger rules combined by OR without causal decomposition.
     root=canvas(346)
     heading(root,'a',18,'Source-mapped gene support')
     box(root,16,34,140,44,['11 non-HCC liver traits','Fixed source cis records'])
@@ -92,7 +92,7 @@ def render(source,out):
     text(root,255,334,'Population-composition sensitivity; not a causal decomposition.',color=MUTED,anchor='middle')
     save(root,1,out)
 
-    # 3. 图 2：保留四组点估计、区间、祖源色与原始/屏蔽形状。
+    # 3. Figure 2: preserve four point estimates, intervals, ancestry colors, and original/masked markers.
     models={(r['ancestry'],r['part']):r for r in read(source/inputs[1])}
     order=[('EUR','original'),('EUR','retained'),('EAS','original'),('EAS','retained')]
     assert len(models)==4
@@ -123,7 +123,7 @@ def render(source,out):
     text(root,218,249,'Conditional breadth contrast (rank-evidence units)',anchor='middle')
     save(root,2,out)
 
-    # 4. 图 3：压缩说明区，不删减基因/变异；颜色表示事件有无。
+    # 4. Figure 3: compact annotation area without dropping genes or variants; color marks event presence.
     root=canvas(620)
     heading(root,'a',16,'Minimum-P input composition')
     text(root,26,30,'283 selected candidates | 1465 support events | 3224 within-gene pairs')
